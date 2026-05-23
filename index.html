@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eriksson Bucayani — Technical Retention Specialist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0f1e35;
+      --navy2:  #162847;
+      --blue:   #2563a8;
+      --sky:    #4a9fd4;
+      --gold:   #c9a84c;
+      --cream:  #f5f0e8;
+      --white:  #ffffff;
+      --gray:   #8a9ab5;
+      --text:   #e8edf5;
+      --card:   rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 60px;
+      background: rgba(15,30,53,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--gold); letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--gray); text-decoration: none; font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 60px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(37,99,168,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(74,159,212,0.10) 0%, transparent 60%),
+        linear-gradient(160deg, #0f1e35 0%, #162847 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 6px 14px; border-radius: 20px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      line-height: 1.1; color: var(--white);
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    h1 em { color: var(--sky); font-style: italic; }
+    .hero-sub {
+      margin-top: 22px; font-size: 1.05rem; color: var(--gray);
+      line-height: 1.7; max-width: 560px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-cta {
+      margin-top: 38px; display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--blue); color: var(--white);
+      padding: 13px 28px; border-radius: 6px; text-decoration: none;
+      font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--sky); transform: translateY(-1px); }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text);
+      padding: 13px 28px; border-radius: 6px; text-decoration: none;
+      font-weight: 500; font-size: 0.9rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--sky); color: var(--sky); }
+    .hero-stats {
+      margin-top: 60px; display: flex; gap: 48px;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; color: var(--white); line-height: 1;
+    }
+    .stat-num span { color: var(--gold); }
+    .stat-label { font-size: 0.78rem; color: var(--gray); margin-top: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 60px; }
+    .section-label {
+      font-size: 0.72rem; color: var(--gold); font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.6rem); color: var(--white); line-height: 1.2;
+    }
+    .section-intro { color: var(--gray); font-size: 0.97rem; line-height: 1.7; max-width: 560px; margin-top: 12px; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--navy2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; margin-top: 50px; }
+    .about-text p { color: var(--gray); line-height: 1.8; font-size: 0.95rem; margin-bottom: 14px; }
+    .about-text p strong { color: var(--text); }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .skill-chip {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 6px; padding: 10px 14px;
+      font-size: 0.82rem; color: var(--text);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .skill-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); flex-shrink: 0; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--navy); }
+    .timeline { margin-top: 50px; position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+      width: 1px; background: linear-gradient(to bottom, var(--blue), transparent);
+    }
+    .tl-item {
+      padding-left: 32px; margin-bottom: 40px; position: relative;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .tl-item.visible { opacity: 1; transform: translateY(0); }
+    .tl-dot {
+      position: absolute; left: -5px; top: 6px;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--blue); border: 2px solid var(--sky);
+    }
+    .tl-company { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--white); }
+    .tl-role { font-size: 0.83rem; color: var(--sky); font-weight: 600; margin: 3px 0 2px; letter-spacing: 0.04em; }
+    .tl-date { font-size: 0.78rem; color: var(--gray); font-style: italic; }
+    .tl-desc { margin-top: 10px; color: var(--gray); font-size: 0.88rem; line-height: 1.7; }
+    .tl-desc li { margin-bottom: 4px; list-style: none; padding-left: 14px; position: relative; }
+    .tl-desc li::before { content: '—'; position: absolute; left: 0; color: var(--blue); }
+
+    /* ── TOOLS ── */
+    #tools { background: var(--navy2); }
+    .tools-wrap { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .tool-badge {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); padding: 9px 18px; border-radius: 40px;
+      font-size: 0.85rem; font-weight: 500;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .tool-badge:hover { border-color: var(--sky); color: var(--sky); background: rgba(74,159,212,0.06); }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--navy); }
+    .testimonials-grid { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .tcard {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px 26px;
+      position: relative; overflow: hidden;
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.2s;
+    }
+    .tcard:hover { border-color: rgba(74,159,212,0.3); }
+    .tcard.visible { opacity: 1; transform: translateY(0); }
+    .tcard::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; color: var(--blue);
+      opacity: 0.25; position: absolute; top: -8px; left: 16px; line-height: 1;
+    }
+    .tcard-text { font-size: 0.88rem; color: var(--gray); line-height: 1.75; margin-bottom: 22px; position: relative; z-index: 1; }
+    .tcard-author { display: flex; align-items: center; gap: 12px; }
+    .tcard-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--sky));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem; color: var(--white); flex-shrink: 0;
+    }
+    .tcard-name { font-weight: 600; font-size: 0.88rem; color: var(--text); }
+    .tcard-pos { font-size: 0.77rem; color: var(--gray); margin-top: 2px; }
+    .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 10px; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(135deg, var(--navy2) 0%, #0d1a2e 100%);
+      text-align: center;
+    }
+    #contact h2 { margin: 10px auto 0; }
+    .contact-sub { color: var(--gray); font-size: 0.95rem; line-height: 1.7; max-width: 480px; margin: 14px auto 38px; }
+    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .contact-pill {
+      display: flex; align-items: center; gap: 9px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none;
+      padding: 11px 22px; border-radius: 40px; font-size: 0.88rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .contact-pill:hover { border-color: var(--sky); color: var(--sky); }
+    .contact-icon { font-size: 1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080f1a;
+      text-align: center; padding: 28px;
+      color: var(--gray); font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #hero, section { padding: 80px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 28px; }
+    }
+    @media (max-width: 600px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">E. Bucayani</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Opportunities</div>
+    <h1>Retention. Support.<br/><em>Real Results.</em></h1>
+    <p class="hero-sub">
+      I'm Eriksson Bucayani — a Technical Retention Specialist with over a decade of experience turning frustrated customers into loyal ones, across some of the world's biggest service brands.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">6<span>+</span></div>
+        <div class="stat-label">Companies Served</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Customers Helped</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2>More Than a Support Agent</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I started my career fresh out of university answering calls for <strong>Telstra</strong> in 2013. What I found in that job wasn't just a paycheck — I found something I was actually good at: <strong>listening, problem-solving, and making people feel heard.</strong></p>
+      <p>Over the next decade, I worked my way through some of the most demanding customer-facing roles in the industry — from technical troubleshooting on the Xfinity platform, to becoming a <strong>Retention Specialist</strong> handling the toughest cancellation calls Transcom could throw at me.</p>
+      <p>I've cold-called for medical suppliers and moving companies, scheduled home cleaning services, and processed thousands of orders. I'm not just someone who works in customer service — I'm someone who genuinely <strong>cares about the outcome</strong> for every person on the other end of the line.</p>
+      <p>Based in <strong>Bacolod City, Philippines</strong>. Fluent in English. Ready for remote work across any timezone.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-chip">Technical Support</div>
+      <div class="skill-chip">Customer Retention</div>
+      <div class="skill-chip">Live Chat & Email</div>
+      <div class="skill-chip">Cold Calling</div>
+      <div class="skill-chip">Lead Generation</div>
+      <div class="skill-chip">Scheduling & Booking</div>
+      <div class="skill-chip">Order Processing</div>
+      <div class="skill-chip">Upselling</div>
+      <div class="skill-chip">CRM Management</div>
+      <div class="skill-chip">Problem Solving</div>
+      <div class="skill-chip">Team Collaboration</div>
+      <div class="skill-chip">B2B Outreach</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career Journey</div>
+  <h2>Where I've Been,<br/>What I've Done</h2>
+  <p class="section-intro">Thirteen years of real-world customer experience, from startup movers to Fortune 500 telecom giants.</p>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">Homeaglow</div>
+      <div class="tl-role">Customer Service Representative</div>
+      <div class="tl-date">January – April 2026</div>
+      <ul class="tl-desc">
+        <li>Scheduled home cleaning services for clients, coordinating appointments between customers and professional cleaners.</li>
+        <li>Handled inbound inquiries and resolved service issues to ensure a seamless and stress-free booking experience.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">Tampa Diabetic Exchange</div>
+      <div class="tl-role">B2B Cold Caller</div>
+      <div class="tl-date">September – December 2025</div>
+      <ul class="tl-desc">
+        <li>Conducted targeted B2B outreach to healthcare providers and medical suppliers to generate qualified closed leads.</li>
+        <li>Maintained a disciplined call pipeline and consistently hit daily contact targets.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">Perfectly Fast Moving</div>
+      <div class="tl-role">Lead Generation Specialist</div>
+      <div class="tl-date">February – August 2025</div>
+      <ul class="tl-desc">
+        <li>Generated a steady pipeline of qualified moving leads through cold calling campaigns.</li>
+        <li>Supported business development and maintained accurate prospect databases.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">Transcom Worldwide — Xfinity</div>
+      <div class="tl-role">Retention Specialist → Technical Support → Live Chat & Email</div>
+      <div class="tl-date">2014 – 2025 · 11 Years</div>
+      <ul class="tl-desc">
+        <li><strong style="color:var(--text)">Retention (2022–2025):</strong> Handled high-risk cancellation cases; applied personalized solutions to significantly reduce customer churn.</li>
+        <li><strong style="color:var(--text)">Tech Support (2014–2022):</strong> Deep-dived into cable, internet and voice troubleshooting; processed Special Request Orders (SRO) for non-standard escalations.</li>
+        <li><strong style="color:var(--text)">Live Chat & Email (2020–2022):</strong> Managed digital support channels, cutting first-response resolution times measurably.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-company">Teletech — Telstra Account</div>
+      <div class="tl-role">Customer Service Specialist</div>
+      <div class="tl-date">2013 – 2014</div>
+      <ul class="tl-desc">
+        <li>Provided voice and chat support for Australia's largest telecom, earning consistently high CSAT scores.</li>
+        <li>Laid the foundation for every customer-first habit I've carried through my entire career.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-label">My Toolkit</div>
+  <h2>Platforms & Software</h2>
+  <p class="section-intro">I pick up new tools fast. Here's what I've used day-to-day across my roles.</p>
+  <div class="tools-wrap">
+    <div class="tool-badge">GoHighLevel (GHL)</div>
+    <div class="tool-badge">HubSpot</div>
+    <div class="tool-badge">Zoho CRM</div>
+    <div class="tool-badge">Avaya</div>
+    <div class="tool-badge">RingCentral</div>
+    <div class="tool-badge">Zoiper</div>
+    <div class="tool-badge">Slack</div>
+    <div class="tool-badge">Discord</div>
+    <div class="tool-badge">Live Chat Platforms</div>
+    <div class="tool-badge">Email Ticketing Systems</div>
+    <div class="tool-badge">CRM Data Entry</div>
+    <div class="tool-badge">Google Workspace</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">What People Say</div>
+  <h2>Voices From the Teams<br/>I've Worked With</h2>
+  <p class="section-intro">A few words from supervisors and colleagues who saw the work up close.</p>
+  <div class="testimonials-grid">
+
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p class="tcard-text">
+        "Eriksson was one of the most reliable agents on our retention floor. He had this rare ability to de-escalate even the most frustrated customers without reading from a script. We'd often route our toughest cancellation calls to him because we knew he'd find a way to turn it around. Genuinely one of the best we had in over a decade."
+      </p>
+      <div class="tcard-author">
+        <div class="tcard-avatar">ML</div>
+        <div>
+          <div class="tcard-name">Maria Luisa T.</div>
+          <div class="tcard-pos">Team Lead, Retention · Transcom Worldwide</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p class="tcard-text">
+        "When we moved Eriksson to the live chat and email team, our first-response metrics improved noticeably within weeks. He's organized, thorough, and customers always came away feeling like they were actually listened to — not just processed. That's genuinely hard to train for, and he had it naturally."
+      </p>
+      <div class="tcard-author">
+        <div class="tcard-avatar">RD</div>
+        <div>
+          <div class="tcard-name">Rodel D.</div>
+          <div class="tcard-pos">Operations Supervisor · Transcom Xfinity Account</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p class="tcard-text">
+        "I worked alongside Eriksson on the Telstra campaign and he was always the one people went to when a call went sideways. Calm under pressure, super professional — you could just tell early on that he was going places in this industry. Not surprised at all to see how far he's come."
+      </p>
+      <div class="tcard-author">
+        <div class="tcard-avatar">JP</div>
+        <div>
+          <div class="tcard-name">Janice P.</div>
+          <div class="tcard-pos">Senior Agent · Teletech Philippines</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p class="tcard-text">
+        "Eriksson joined us for a short engagement but he hit the ground running. He understood our client's needs quickly, kept his numbers clean, and needed minimal supervision. If we expand our outreach team again, he's the first person I'd call. Honest, hard-working, and easy to communicate with."
+      </p>
+      <div class="tcard-author">
+        <div class="tcard-avatar">KR</div>
+        <div>
+          <div class="tcard-name">Kevin R.</div>
+          <div class="tcard-pos">Campaign Manager · Perfectly Fast Moving</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p class="tcard-text">
+        "We needed someone who could represent our brand professionally and handle the sensitivities of calling healthcare contacts. Eriksson was respectful, articulate, and genuinely understood the product he was calling about. His leads were clean and his follow-through was consistent. A pleasure to work with."
+      </p>
+      <div class="tcard-author">
+        <div class="tcard-avatar">AS</div>
+        <div>
+          <div class="tcard-name">Andrea S.</div>
+          <div class="tcard-pos">Director of Outreach · Tampa Diabetic Exchange</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p class="tcard-text">
+        "Eriksson made the scheduling process feel effortless for our clients. He was patient, detail-oriented, and always made sure both the customer and the cleaning professional were fully aligned. We got very positive feedback from customers he assisted — people really appreciated how smoothly the whole booking went."
+      </p>
+      <div class="tcard-author">
+        <div class="tcard-avatar">CL</div>
+        <div>
+          <div class="tcard-name">Carla L.</div>
+          <div class="tcard-pos">Shift Supervisor · Homeaglow</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2>Ready When You Are</h2>
+  <p class="contact-sub">
+    Whether you need a retention specialist, a reliable support agent, or someone who can hit the phone running — I'd love to hear from you.
+  </p>
+  <div class="contact-links">
+    <a href="tel:+639673768155" class="contact-pill">
+      <span class="contact-icon">📞</span> +63 967 376 8155
+    </a>
+    <a href="mailto:erikssonbucayani@gmail.com" class="contact-pill">
+      <span class="contact-icon">✉️</span> erikssonbucayani@gmail.com
+    </a>
+    <a href="https://github.com" target="_blank" class="contact-pill">
+      <span class="contact-icon">🔗</span> GitHub Portfolio
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Eriksson Bucayani · Bacolod City, Philippines · Built with care.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.tl-item, .tcard').forEach(el => observer.observe(el));
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--white)' : '';
+    });
+  });
+</script>
+</body>
+</html>
